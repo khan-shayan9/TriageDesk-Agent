@@ -1,6 +1,7 @@
 """Free infrastructure checks. These do NOT demonstrate an implemented agent."""
 import os
 os.environ['MODEL_PROVIDER'] = 'unconfigured'  # tests never call a real model, whatever .env says
+os.environ['LOG_LEVEL'] = 'WARNING'
 import unittest
 from fastapi.testclient import TestClient
 from app.main import app

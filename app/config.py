@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT / '.env', extra='ignore')
     host: str = '127.0.0.1'
     port: int = 8000
+    log_level: Literal['DEBUG', 'INFO', 'WARNING', 'ERROR'] = 'INFO'
     # Model provider. Keys come only from the environment (.env locally, host secrets when deployed).
     model_provider: str = 'unconfigured'
     model_name: str = ''

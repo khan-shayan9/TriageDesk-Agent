@@ -2,6 +2,7 @@
 errors and multi-turn clarification. Offline and free: no API is ever called."""
 import os
 os.environ['MODEL_PROVIDER'] = 'unconfigured'  # tests never call a real model, whatever .env says
+os.environ['LOG_LEVEL'] = 'WARNING'
 import dataclasses
 import json
 import unittest
