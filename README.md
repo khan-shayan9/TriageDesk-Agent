@@ -1,6 +1,6 @@
 # TriageDesk: Support-Ticket Triage Agent
 
-Agentic AI, Assignment 1 (Agent Arena, Fall 2026). A single, bounded agent built on the course's FastAPI starter: Google Gemini proposes one typed decision per step, and the application validates it, enforces every limit and decides when to stop.
+Agentic AI, Assignment 1 (Agent Arena, Fall 2026). Live at https://shayan-agentic-a1.onrender.com/ (free Render instance: the first request after an idle period can take about a minute). A single, bounded agent built on the course's FastAPI starter: Google Gemini proposes one typed decision per step, and the application validates it, enforces every limit and decides when to stop.
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -346,7 +346,7 @@ The key is never logged: model errors pass through a filter that masks it, and s
 
 **Multi-turn clarification.** Turn 1, "Escalate Sara's ticket to high priority.", returns `needs_clarification` (T-101 or T-105?). Turn 2, "T-105", continues the original request and returns `completed` with T-105 set to high. This is checked offline (`tests/test_api.py`), by the public runner, and by hand in the interface.
 
-**Model comparison:** section 12. **Deployed verification:** the same runner against the public URL (`--label deployed`); results and URLs are listed in [SUBMISSION.md](SUBMISSION.md).
+**Model comparison:** section 12. **Deployed verification:** the same runner against https://shayan-agentic-a1.onrender.com (`--label deployed`): 18/18 passed, average 5.1 s per run, about $0.05 for the set at paid-tier prices. The interface was also checked in a signed-out browser. Results: [evaluation/results/public_results_deployed.md](evaluation/results/public_results_deployed.md).
 
 ## 16. Run locally (Windows)
 
