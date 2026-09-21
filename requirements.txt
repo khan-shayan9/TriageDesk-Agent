@@ -1,8 +1,10 @@
-fastapi>=0.115,<1
-uvicorn>=0.34,<1
-pydantic>=2.12,<3
-pydantic-settings>=2.10,<3
-langchain-core>=1,<2
-httpx>=0.28,<1
-langchain-google-genai>=4.4,<5
-# Exact tested versions are pinned before submission.
+# Exact versions tested locally (Python 3.12). google-genai is the SDK
+# under langchain-google-genai; it is pinned so provider behaviour matches.
+fastapi==0.141.1
+uvicorn==0.53.0
+pydantic==2.13.5
+pydantic-settings==2.15.0
+langchain-core==1.6.3
+httpx==0.28.1
+langchain-google-genai==4.4.0
+google-genai==2.24.0

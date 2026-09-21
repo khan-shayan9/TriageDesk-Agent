@@ -11,7 +11,7 @@ GitHub username: khan-shayan9
 Agent name: TriageDesk
 Domain: Support-ticket triage (domain 11), sandbox helpdesk
 
-GitHub repository URL: TODO (private repository)
+GitHub repository URL: https://github.com/khan-shayan9/Agentic-A1 (private)
 Final commit hash: TODO (git rev-parse HEAD)
 Working agent interface: TODO https://YOUR-APP.onrender.com/
 Health endpoint (GET): TODO https://YOUR-APP.onrender.com/health

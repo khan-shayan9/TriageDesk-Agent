@@ -350,7 +350,7 @@ The key is never logged: model errors pass through a filter that masks it, and s
 
 ## 16. Run locally (Windows)
 
-Requires Python 3.12 or newer. From the project folder:
+Requires Python 3.12 (tested with 3.12.7; Render uses 3.12.10). `requirements.txt` pins the exact tested package versions. From the project folder:
 
 ```powershell
 python -m venv .venv
