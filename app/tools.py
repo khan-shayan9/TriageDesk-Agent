@@ -10,6 +10,7 @@ import asyncio
 import copy
 import logging
 import re
+from collections import OrderedDict
 from dataclasses import dataclass, field
 from time import perf_counter
 from typing import Callable, Literal
@@ -33,6 +34,25 @@ EMAIL = re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+')
 def new_sandbox() -> dict:
     """A fresh, independent copy of the sample helpdesk."""
     return copy.deepcopy(_SEED)
+
+# Chat sessions keep their own sandbox between turns (in memory, one worker, lost on
+# restart). Arena runs pass no session and always start from a fresh copy.
+MAX_SESSIONS = 100
+_SESSIONS: OrderedDict[str, dict] = OrderedDict()
+
+def sandbox_for(session_id: str | None) -> dict:
+    """A working copy for one run; changes persist only when save_sandbox() is called."""
+    return copy.deepcopy(_SESSIONS.get(session_id, _SEED)) if session_id else new_sandbox()
+
+def save_sandbox(session_id: str | None, sandbox: dict) -> None:
+    if not session_id: return
+    _SESSIONS[session_id] = sandbox
+    _SESSIONS.move_to_end(session_id)
+    while len(_SESSIONS) > MAX_SESSIONS:
+        _SESSIONS.popitem(last=False)
+
+def forget_sandbox(session_id: str) -> None:
+    _SESSIONS.pop(session_id, None)
 
 def find_ticket(sandbox: dict, ticket_id: str) -> dict | None:
     return next((ticket for ticket in sandbox['tickets'] if ticket['id'] == ticket_id), None)

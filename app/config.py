@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     # Gemini 3 models "think" before answering; thinking tokens are billed and count
     # toward MAX_OUTPUT_TOKENS. An empty value keeps the model's own default.
     thinking_level: Literal['', 'minimal', 'low', 'medium', 'high'] = 'low'
+    # After a retryable model error (429, 503, timeout) the single retry goes to the other
+    # allowed model, which has its own quota. Disabled when measuring one model alone.
+    model_fallback: bool = True
     # Per-run limits, enforced by the agent loop.
     max_steps: int = Field(default=6, ge=1, le=6)
     max_tool_retries: int = Field(default=2, ge=0, le=2)
