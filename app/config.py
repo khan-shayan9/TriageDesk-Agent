@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Literal
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,11 +12,14 @@ class Settings(BaseSettings):
     model_name: str = ''
     allowed_models: str = ''  # comma-separated extra model IDs for the UI selector
     gemini_api_key: SecretStr = SecretStr('')
+    # Gemini 3 models "think" before answering; thinking tokens are billed and count
+    # toward MAX_OUTPUT_TOKENS. An empty value keeps the model's own default.
+    thinking_level: Literal['', 'minimal', 'low', 'medium', 'high'] = 'low'
     # Per-run limits, enforced by the agent loop.
     max_steps: int = Field(default=6, ge=1, le=6)
     max_tool_retries: int = Field(default=2, ge=0, le=2)
     max_repair_attempts: int = Field(default=2, ge=0, le=2)
-    max_output_tokens: int = Field(default=512, ge=1)
+    max_output_tokens: int = Field(default=2048, ge=256, le=8192)  # includes thinking tokens
     max_run_tokens: int = Field(default=40000, ge=1000)
     run_timeout_seconds: float = Field(default=40, gt=0, le=40)
     model_timeout_seconds: float = Field(default=15, gt=0, le=30)
