@@ -1,6 +1,4 @@
-# Submission summary
 
-Same details as the separate `<roll>_submission.pdf` (assignment section 19.3).
 
 ```
 Full name: M Shayan Khan
