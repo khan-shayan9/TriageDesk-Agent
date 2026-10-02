@@ -29,5 +29,3 @@ Public test results: evaluation/results/public_results_local.md and evaluation/r
 ```
 
 Model comparison: `evaluation/results/model_comparison.md`. Setup, design and limitations: `README.md`.
-
-Submit `<roll>.zip` and `<roll>_submission.pdf` in Google Classroom, then click Turn in. The ZIP contains one `<roll>/` project folder including this file.
